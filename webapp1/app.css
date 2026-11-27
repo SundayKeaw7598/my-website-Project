@@ -27,7 +27,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--dim);font-family
 
 /* ---------- connect ---------- */
 .connect{align-items:center;padding:24px 26px calc(20px + var(--sab));text-align:center;overflow-y:auto}
-.hero-logo{width:160px;margin-top:10px;filter:drop-shadow(0 0 24px rgba(24,243,24,.35))}
+.hero-logo{width:250px;max-width:80%;margin-top:14px;filter:drop-shadow(0 0 18px rgba(24,243,24,.25))}
 .connect h2{font:700 26px Rajdhani;color:var(--txt);letter-spacing:3px;margin:12px 0 2px}
 .connect .k{font:700 12px Rajdhani;color:var(--mute);letter-spacing:2px}
 .bt{width:120px;height:120px;border-radius:50%;margin:30px 0 18px;display:grid;place-items:center;flex:none;
@@ -52,7 +52,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--dim);font-family
 
 /* ---------- main ---------- */
 .top{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;border-bottom:1px solid #0e2a18;flex:none}
-.top img{height:30px}
+.top img{height:32px}
 .top .t{font:700 20px Rajdhani;color:var(--txt);letter-spacing:1px}
 .top .t small{display:block;font:11px var(--th);color:var(--mute);letter-spacing:0;margin-top:-3px}
 .chips{margin-left:auto;display:flex;gap:5px}
