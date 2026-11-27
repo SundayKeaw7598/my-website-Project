@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#020604">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Dyno Test Smart Gauge</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= CONNECT ================= -->
+  <section id="scrConnect" class="screen connect on">
+    <img class="hero-logo" src="logo.png" alt="Dyno Test">
+    <h2 class="it">SMART GAUGE</h2>
+    <div class="k">K-LINE HONDA • WIDEBAND</div>
+    <div class="bt" id="btRing"><svg viewBox="0 0 24 24" fill="none" stroke="#18f318" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg></div>
+    <button class="btn" id="btnConnect">เชื่อมต่อเกจ</button>
+    <button class="btn2" id="btnDemo">DEMO MODE</button>
+    <div class="msg" id="connMsg"></div>
+    <div class="found" id="lastDev" hidden>
+      <div class="h">เกจที่เคยเชื่อมต่อ</div>
+      <div class="card dev" id="lastDevCard">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9dff9d" stroke-width="1.8"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8"/></svg>
+        <div><div class="n" id="lastDevName">DynoTest-Gauge</div><div class="s" id="lastDevWhen"></div></div>
+        <div class="go">›</div>
+      </div>
+    </div>
+    <div class="hint">iPhone ใช้แอป <b>Bluefy</b> • Android ใช้ <b>Chrome</b><br>เปิดบลูทูธ แล้วกด "เชื่อมต่อเกจ"</div>
+  </section>
+
+  <!-- ================= MAIN (tabs) ================= -->
+  <section id="scrMain" class="screen main">
+    <header class="top">
+      <img src="logo-d.png" alt="">
+      <div class="t it"><span id="pgTitle">SUNDAY</span><small id="pgThai">ตัวเลขใหญ่</small></div>
+      <div class="chips">
+        <div class="chip" id="chipBle"><i></i><span>BLE</span></div>
+        <div class="chip" id="chipEcu"><i></i><span>ECU</span></div>
+        <div class="chip" id="chipWb"><i></i><span>WB</span></div>
+      </div>
+    </header>
+
+    <div class="pages">
+      <!-- SUNDAY (same layout as the gauge page) -->
+      <div class="page on" id="pgSun">
+        <div class="shift" id="shift"></div>
+        <div class="card sun">
+          <div class="ledbar" id="ledbar"></div>
+          <div class="scale" id="scale"></div>
+          <div class="sun-row">
+            <svg id="seg7" viewBox="0 0 280 104" preserveAspectRatio="xMinYMid meet"></svg>
+            <div class="sun-side">
+              <div class="rl it">RPM</div>
+              <div class="k">PEAK</div><div class="kv" id="peakV">--</div>
+              <div class="k">SHIFT</div><div class="kv red" id="shiftV">--</div>
+            </div>
+          </div>
+        </div>
+        <div class="suncards" id="sunCards"></div>
+        <div class="tip">แตะการ์ดเพื่อเปลี่ยนค่า</div>
+      </div>
+
+      <!-- GRID: every value -->
+      <div class="page" id="pgGrid">
+        <div class="gridhead"><span>ทั้งหมด <b id="gridN">17</b> ค่า</span><span class="pill" id="btnGridReset">RESET MIN / MAX</span></div>
+        <div class="gridall" id="gridAll"></div>
+      </div>
+
+      <!-- GRAPH: live (phone history) / saved on the gauge -->
+      <div class="page" id="pgGraph">
+        <div class="seg" id="modeSeg"><span data-m="live" class="on">กราฟสด</span><span data-m="saved">กราฟที่บันทึกในเกจ</span></div>
+        <div id="liveBar"><div class="seg" id="winSeg"><span data-w="10">10s</span><span data-w="30">30s</span><span data-w="60">60s</span><span data-w="300">5 MIN</span></div></div>
+        <div id="savedList" hidden>
+          <div class="slots" id="slots"></div>
+          <div class="tip" id="slotsTip">แตะช่องเพื่อโหลดกราฟจากเกจมาดู</div>
+        </div>
+        <div id="viewBar" hidden>
+          <div class="vhead"><span class="back" id="btnViewBack">‹ รายการ</span><span class="vt" id="viewTitle">SLOT 1</span></div>
+          <div class="ovrow">
+            <div class="card ovc"><canvas id="ov"></canvas></div>
+            <div class="zoom">
+              <b id="zOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5M7 10h6"/></svg></b>
+              <span id="zLab">30s</span>
+              <b id="zIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5M7 10h6M10 7v6"/></svg></b>
+            </div>
+          </div>
+        </div>
+        <div id="graphBody">
+          <div class="legend" id="legend"></div>
+          <div class="card lanes"><canvas id="lanes"></canvas></div>
+          <div class="actions" id="liveActions">
+            <div id="btnPause">❚❚ PAUSE</div>
+            <div class="csv" id="btnCsv">⬇ CSV</div>
+          </div>
+          <div class="actions" id="viewActions" hidden>
+            <div class="csv" id="btnSlotCsv">⬇ CSV</div>
+            <div class="danger" id="btnSlotDel">ลบกราฟนี้</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DTC -->
+      <div class="page" id="pgDtc">
+        <div class="stats">
+          <div class="card st"><div class="lab">NOW</div><div class="thai">ปัจจุบัน</div><div class="num" id="dtcNow">-</div></div>
+          <div class="card st"><div class="lab">PAST</div><div class="thai">เคยเกิด</div><div class="num" id="dtcPast">-</div></div>
+          <div class="card st"><div class="lab">LAST READ</div><div class="thai">อ่านล่าสุด</div><div class="num sm" id="dtcAge">--</div></div>
+        </div>
+        <div id="dtcList" class="dtc-list"></div>
+        <div class="actions">
+          <div class="csv" id="btnDtcRead">อ่านโค้ด</div>
+          <div class="danger" id="btnDtcClear">ลบโค้ด</div>
+        </div>
+      </div>
+
+      <!-- SETUP -->
+      <div class="page" id="pgSetup">
+        <div class="card rows" id="infoRows"></div>
+        <div class="card rows">
+          <div class="row"><span class="rl">หน้าจอไม่ดับ<small>เปิดค้างไว้ระหว่างขับ</small></span><span class="sw" id="swWake"></span></div>
+          <div class="row"><span class="rl">รีเซ็ต MIN / MAX<small>ที่เกจ + ในแอป</small></span><span class="pill" id="btnPeak">RESET</span></div>
+          <div class="row"><span class="rl">ล้างข้อมูลกราฟในโทรศัพท์</span><span class="pill" id="btnClearLog">CLEAR</span></div>
+          <div class="row"><span class="rl">ตัดการเชื่อมต่อ</span><span class="pill red" id="btnDisconnect">DISCONNECT</span></div>
+        </div>
+        <div class="about">Dyno Test Smart Gauge • แอปเวอร์ชัน <span id="appVer"></span><br>ข้อมูลรถส่งตรงจากเกจผ่านบลูทูธ ไม่ผ่านอินเทอร์เน็ต</div>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <div class="tab on" data-pg="pgSun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/></svg>SUNDAY</div>
+      <div class="tab" data-pg="pgGrid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>GRID</div>
+      <div class="tab" data-pg="pgGraph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-6 4 3 6-8 3 3"/></svg>GRAPH</div>
+      <div class="tab" data-pg="pgDtc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>DTC</div>
+      <div class="tab" data-pg="pgSetup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>SETUP</div>
+    </nav>
+  </section>
+
+  <!-- ================= channel sheet ================= -->
+  <div class="dim" id="sheetDim" hidden></div>
+  <div class="sheet" id="sheet" hidden>
+    <div class="grab"></div>
+    <h3><span id="sheetTitle">ช่องที่ 1</span><small>เลือกค่าที่จะแสดง</small></h3>
+    <div class="list" id="opts"></div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
